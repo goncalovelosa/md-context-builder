@@ -1,8 +1,8 @@
 # [Project name]
 
 <!-- Context file last updated: [DATE: e.g., 2026-02-10T22:00:00Z] -->
-<!-- If this repo uses AGENTS.md as the source, this content goes there and CLAUDE.md is the
-     bridge. @path imports below are Claude-only — in a shared AGENTS.md use markdown links.
+<!-- If this repo uses AGENTS.md as the source, this content goes there. Claude Code reads it
+     natively; add CLAUDE.md = @AGENTS.md only for Claude-only rules. @path imports below are Claude-only — in a shared AGENTS.md use markdown links.
      Consider a nested AGENTS.md per package instead of growing this file. -->
 
 [One line - what this monorepo contains]

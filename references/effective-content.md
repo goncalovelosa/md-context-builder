@@ -1,11 +1,23 @@
 # Effective Content Reference
 
+## Contents
+- Evidence summary
+- Good content examples
+- Bad content examples
+- Is it even a pattern?
+- State is not a rule
+- Decision framework
+- Positive vs negative framing
+- When CLAUDE.md helps most
+- References
+
+
 Research-backed guidance on what content helps vs hurts in CLAUDE.md files.
 
 ## Evidence Summary
 
 All numbers, their significance and the version caveats live in one place:
-@references/best-practices-2026.md. The short version — the measured finding is **relative**
+[best-practices-2026.md](best-practices-2026.md). The short version — the measured finding is **relative**
 (developer-written context files beat LLM-generated ones by ~7%), not the absolute +4% this skill
 used to quote.
 
