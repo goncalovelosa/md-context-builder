@@ -1,5 +1,17 @@
 # Memory Hierarchy Reference
 
+## Contents
+- Where CLAUDE.md files live
+- They concatenate
+- Discovery
+- Ancestor files
+- Size
+- Rules directories
+- Excluding files
+- Auto memory
+- Commands
+
+
 Claude Code has **two** memory systems, both loaded at the start of every session:
 
 - **CLAUDE.md files** — instructions you write.
@@ -43,13 +55,16 @@ Run `/context` to see which files actually loaded. Run `/memory` to open and edi
 ## Ancestor files — the case you can't see from inside
 
 A `CLAUDE.md` above your working directory loads at launch, for that project **and every other one
-beneath it**. Two things follow that don't apply to a project's own file:
+beneath it**. Three things follow that don't apply to a project's own file:
 
 1. **It is invisible from inside the project.** Nothing in the repo mentions it; `/context` is the
    only runtime view, so an audit has to walk the tree deliberately.
 2. **Its cost multiplies** — every project below it, in every session, for as long as it exists.
+3. **It switches `AGENTS.md` off.** An ancestor `CLAUDE.md` or `CLAUDE.local.md` makes Claude Code
+   skip every native `AGENTS.md` below it (default **Project instructions**). See
+   [agents-md-uniformity.md](agents-md-uniformity.md).
 
-Four exits, cheapest first:
+Four exits, cheapest first (plus, for case 3, an `@AGENTS.md` import or `claude-md-and-agents-md`):
 
 | Exit | When |
 | --- | --- |
@@ -64,7 +79,7 @@ rules are per-project, so a rules directory never tames a file above the repo.
 
 ⚠️ `claudeMdExcludes` in `.claude/settings.local.json` is machine-local and gitignored by design.
 It fixes the file for you and for nobody else — the same "does it travel" failure described in
-@references/agents-md-uniformity.md. Prefer the first three exits when the file is shared.
+[agents-md-uniformity.md](agents-md-uniformity.md). Prefer the first three exits when the file is shared.
 
 Ask who reads it, too. A file addressed to a tool that never loads it is pure cost.
 
@@ -87,8 +102,8 @@ ln -s ~/company-standards/security.md .claude/rules/security.md
 
 User rules (`~/.claude/rules/`) load before project rules.
 
-See @references/path-specific-rules.md for the frontmatter, and
-@references/agents-md-uniformity.md for why nested `AGENTS.md` often beats `.claude/rules/` when
+See [path-specific-rules.md](path-specific-rules.md) for the frontmatter, and
+[agents-md-uniformity.md](agents-md-uniformity.md) for why nested `AGENTS.md` often beats `.claude/rules/` when
 more than one agent works the repo.
 
 ## Excluding files you don't want
@@ -114,7 +129,7 @@ machine-local: not in the repo, not shared with the team, not on your other mach
 
 | Command    | What it does                                            |
 | ---------- | ------------------------------------------------------- |
-| `/context` | Which memory files actually loaded — the only real check |
+| `/context all` | Which memory files actually loaded — the only real check |
 | `/memory`  | List and edit memory files; toggle auto memory           |
 | `/init`    | Generate a starting CLAUDE.md                            |
-| `/doctor`  | Propose trims for a checked-in CLAUDE.md                 |
+| `/doctor prompt-audit` | Audit instruction files for stale/conflicting content (v2.1.283+) |

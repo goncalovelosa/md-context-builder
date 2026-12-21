@@ -1,5 +1,13 @@
 # Path-Specific Rules Reference
 
+## Contents
+- Basic structure
+- Glob pattern reference
+- Multiple patterns
+- Example rule files
+- Directory structure example
+
+
 For larger projects, organize instructions into multiple files using the `.claude/rules/` directory. Rules can be scoped to specific files using YAML frontmatter.
 
 ## Basic Structure

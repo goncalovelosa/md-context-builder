@@ -1,5 +1,24 @@
 # Best Practices 2026 Reference
 
+## Contents
+- Research-backed evidence summary
+- Procedural vs declarative knowledge
+- Failure-driven documentation
+- Tribal knowledge
+- When CLAUDE.md helps most
+- Validation workflow
+- Independent thought section (madigan.dev)
+- 3-tier architecture (groff.dev)
+- ALWAYS/NEVER rule format
+- Adopting third-party skills safely
+- Change impact checklist
+- Command → Agent → Skills (shanraisshan)
+- Token budget awareness
+- Progressive disclosure principle
+- Living documentation rituals
+- References
+
+
 Modern patterns from 2026 community sources and research for CLAUDE.md generation.
 
 ## Research-Backed Evidence Summary
